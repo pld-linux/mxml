@@ -1,16 +1,17 @@
 Summary:	Mini-XML: Lightweight XML support library
 Summary(pl.UTF-8):	Mini-XML - lekka biblioteka obsługująca XML
 Name:		mxml
-Version:	2.10
-Release:	2
+Version:	2.12
+Release:	1
 License:	LGPL v2 with exceptions
 Group:		Libraries
-Source0:	http://www.msweet.org/files/project3/%{name}-%{version}.tar.gz
-# Source0-md5:	8804c961a24500a95690ef287d150abe
-Patch0:		%{name}-lpthread.patch
+Source0:	https://github.com/michaelrsweet/mxml/releases/download/v%{version}/%{name}-%{version}.tar.gz
+# Source0-md5:	35f8416ee2d27ceab653ea2ff64c794c
+Patch0:		%{name}-CVE-2018-20004.patch
 URL:		http://www.minixml.org/
 BuildRequires:	autoconf
 BuildRequires:	sed >= 4.0
+BuildRequires:	zlib-devel
 # Conflicts due SONAME
 Conflicts:	libmxml
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
@@ -93,16 +94,16 @@ rm -rf $RPM_BUILD_ROOT
 %files
 %defattr(644,root,root,755)
 # COPYING contains exceptions to LGPL
-%doc CHANGES COPYING README
+%doc CHANGES.md COPYING README.md
 %attr(755,root,root) %{_bindir}/mxmldoc
-%attr(755,root,root) %{_libdir}/libmxml.so.*.*
-%attr(755,root,root) %ghost %{_libdir}/libmxml.so.1
+%{_libdir}/libmxml.so.*.*
+%ghost %{_libdir}/libmxml.so.1
 %{_mandir}/man1/mxmldoc.1*
 
 %files devel
 %defattr(644,root,root,755)
 %doc doc/*.html
-%attr(755,root,root) %{_libdir}/libmxml.so
+%{_libdir}/libmxml.so
 %{_pkgconfigdir}/mxml.pc
 %{_includedir}/mxml.h
 %{_mandir}/man3/mxml.3*
